@@ -59,13 +59,13 @@ function give(f){
 
 const cats=[['Все задачи',()=>1,'M4 6h16M4 12h16M4 18h16'],['Загружаются',t=>!t.paused&&!done(t),'M12 4v12m-5-5l5 5 5-5M5 20h14'],['Завершены',done,'M5 12l5 5 9-10'],['На паузе',t=>t.paused&&!done(t),'M9 5v14M15 5v14']]
 const tabs=['Обзор','Файлы','Пиры','Трекеры','Части']
-const head='<div class="row h">'+['Имя','Прогресс','Скорость','Осталось'].map((n,i)=>'<span>'+(i?`<span class="grip" role="separator" aria-orientation="vertical" aria-label="Ширина колонки «${n}»" tabindex="0" data-k="g${i}" data-g="${i}"></span>`:'')+`<em>${n}</em></span>`).join('')+'</div>'
+const head='<div class="row h">'+['Имя','Прогресс','Скорость','Осталось','Сиды'].map((n,i)=>'<span>'+(i?`<span class="grip" role="separator" aria-orientation="vertical" aria-label="Ширина колонки «${n}»" tabindex="0" data-k="g${i}" data-g="${i}"></span>`:'')+`<em>${n}</em></span>`).join('')+'</div>'
 const dl=a=>'<dl>'+a.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')+'</dl>'
 function draw(){
   if(drag)return
   put('nav',cats.map((c,i)=>`<button data-k="c${i}" data-c="${i}" aria-pressed="${i==cat}"><svg viewBox="0 0 24 24"><path d="${c[2]}"/></svg>${c[0]}<span>${tasks.filter(c[1]).length}</span></button>`).join(''))
   const shown=tasks.filter(cats[cat][1]);if(!shown.includes(sel))sel=shown[0]
-  put('list',head+(shown.map(t=>{const i=tasks.indexOf(t);return `<button class="row" data-k="r${i}" data-i="${i}" aria-selected="${t==sel}"><span><b>${esc(t.name)}</b><small>${esc(state(t))} · ${size(t.tor?.length)}</small></span><span><progress max="100" value="${pct(t)}"></progress><small>${Math.floor(pct(t))}%</small></span><span>${spd(t)}</span><span>${eta(t)}</span></button>`}).join('')||'<p class="empty">Здесь пока пусто. Нажмите «Добавить».</p>'))
+  put('list',head+(shown.map(t=>{const i=tasks.indexOf(t);return `<button class="row" data-k="r${i}" data-i="${i}" aria-selected="${t==sel}"><span><b>${esc(t.name)}</b><small>${esc(state(t))} · ${size(t.tor?.length)}</small></span><span><progress max="100" value="${pct(t)}"></progress><small>${Math.floor(pct(t))}%</small></span><span>${spd(t)}</span><span>${eta(t)}</span><span>${!ready(t)||t.paused?'—':t.tor.wires.filter(w=>w.isSeeder).length}</span></button>`}).join('')||'<p class="empty">Здесь пока пусто. Нажмите «Добавить».</p>'))
   put('tabs',tabs.map((n,i)=>`<button role="tab" data-k="t${i}" data-t="${i}" aria-selected="${i==tab}">${n}</button>`).join(''))
   const t=sel,x=t?.tor
   put('info',!t?'<p class="empty">Выберите задачу в списке.</p>':!ready(t)?`<p class="empty">${esc(state(t))}. Нужен веб-источник или WebRTC-пир.</p>`:[
@@ -98,7 +98,7 @@ $('ok').onclick=async()=>{const f=$('file').files[0],m=$('mag').value.trim()
   if(!f&&!m.startsWith('magnet:?'))return $('err').textContent='Выберите файл .torrent или вставьте magnet-ссылку.'
   add(f?b64(new Uint8Array(await f.arrayBuffer())):m);cat=0;$('dlg').close();draw()}
 const widths=()=>[...document.querySelector('.row.h').children].map(c=>c.getBoundingClientRect().width)
-function resize(i,dx,w){const min=k=>k?64:120;dx=Math.max(min(i-1)-w[i-1],Math.min(dx,w[i]-min(i)));if(i>1)$('list').style.setProperty('--w'+(i-1),w[i-1]+dx+'px');$('list').style.setProperty('--w'+i,w[i]-dx+'px')}
+function resize(i,dx,w){const min=k=>k?56:120;dx=Math.max(min(i-1)-w[i-1],Math.min(dx,w[i]-min(i)));if(i>1)$('list').style.setProperty('--w'+(i-1),w[i-1]+dx+'px');$('list').style.setProperty('--w'+i,w[i]-dx+'px')}
 $('list').addEventListener('pointerdown',e=>{const g=e.target.closest('.grip');if(!g)return;e.preventDefault();drag={i:+g.dataset.g,x:e.clientX,w:widths()};g.classList.add('drag')})
 addEventListener('pointermove',e=>{if(drag)resize(drag.i,e.clientX-drag.x,drag.w)})
 const stop=()=>{if(drag){drag=null;$('list')._h=null;draw()}};addEventListener('pointerup',stop);addEventListener('pointercancel',stop)

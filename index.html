@@ -31,7 +31,7 @@ nav button span{margin-left:auto;color:var(--mut)}
 nav button[aria-pressed=true]{background:var(--panel);font-weight:600;color:var(--acc)}
 main{display:grid;grid-template-rows:minmax(0,1fr) 230px;min-width:0;min-height:0;background:var(--panel)}
 .list{overflow:auto}
-.row{display:grid;grid-template-columns:minmax(0,1fr) var(--w1,150px) var(--w2,84px) var(--w3,84px);gap:16px;align-items:center;width:100%;min-height:64px;padding:8px 16px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer}
+.row{display:grid;grid-template-columns:minmax(0,1fr) var(--w1,150px) var(--w2,84px) var(--w3,84px) var(--w4,56px);gap:16px;align-items:center;width:100%;min-height:64px;padding:8px 16px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer}
 .row>span{min-width:0}.row.h>span{position:relative;white-space:nowrap}.row.h em{display:block;overflow:hidden;text-overflow:ellipsis;font-style:normal}
 .grip{position:absolute;left:-30px;top:50%;translate:0 -50%;width:44px;height:44px;cursor:col-resize;touch-action:none;user-select:none;-webkit-user-select:none}
 .grip::after{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:2px;border-radius:2px;background:var(--line)}
@@ -63,7 +63,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
 .act{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
 #err{color:var(--warm);margin:8px 0 0}
 @media(max-width:900px){.app{grid-template:auto auto 1fr auto/minmax(0,1fr)}nav{display:flex;padding:6px 8px}nav button{width:auto;white-space:nowrap}nav span{margin-left:4px!important}
-.row{grid-template-columns:minmax(0,1fr) var(--w1,96px) var(--w2,80px)}.row>:last-child{display:none}dl{grid-template-columns:auto 1fr}h1{width:100%}}
+.row{grid-template-columns:minmax(0,1fr) var(--w1,96px) var(--w2,80px) var(--w4,48px)}.row>:nth-child(4){display:none}.row.h>:last-child .grip{display:none}dl{grid-template-columns:auto 1fr}h1{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
